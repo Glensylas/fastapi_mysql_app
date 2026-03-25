@@ -125,6 +125,16 @@ class DayClose(Base):
     auto_push = Column(Integer, default=0)
 
 
+class GolfscapeSyncLog(Base):
+    """Tracks every Golfscape pull so you can audit sync history."""
+    __tablename__ = "golfscape_sync_log"
+    id         = Column(Integer, primary_key=True, index=True)
+    sync_date  = Column(Date, nullable=False, index=True)
+    status     = Column(String(20), default="ok")   # ok | error
+    detail     = Column(Text, nullable=True)
+    synced_at  = Column(DateTime, default=datetime.utcnow)
+
+
 class AccountingSetting(Base):
     __tablename__ = "accounting_settings"
     id = Column(Integer, primary_key=True, index=True)

@@ -64,6 +64,14 @@ try:
 except Exception as e:
     print(f"[WARNING] Fees router not loaded: {e}")
 
+# Golfscape tee sheet integration
+try:
+    from app.golfscape.router import router as golfscape_router
+    app.include_router(golfscape_router)
+    print("[Golfscape] Integration router loaded")
+except Exception as e:
+    print(f"[WARNING] Golfscape router not loaded: {e}")
+
 # -----------------------------------------
 # LOGIN endpoint
 # -----------------------------------------
